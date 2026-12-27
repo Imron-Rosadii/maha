@@ -1,5 +1,21 @@
 export const storeConfig = {
-  name: "KokoStore",
+  name: "MAHA",
+  tagline: "Create Your Own Look",
 
-  whatsappNumber: "6281234567890",
+  whatsappNumber: "6285221566165",
+
+  email: "",
+
+  address: {
+    street: "kaliabang Tengah Bekasi",
+    city: "Bekasi",
+    province: "Jawa Barat",
+    postalCode: "17125",
+  },
+
+  googleMapsUrl: "",
+
+  socialMedia: {
+    instagram: "",
+  },
 };

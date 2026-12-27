@@ -36,7 +36,7 @@ function ProductSection() {
   }, []);
 
   return (
-    <section id="koleksi" className="bg-[#F8F7F4] px-6 py-20">
+    <section id="koleksi" className="bg-white px-6 py-20">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>

@@ -1,4 +1,6 @@
 import Navbar from "../../components/organisms/Navbar";
+import logoMaha from "../../assets/logo-maha.png";
+import Footer from "../../components/organisms/Footer";
 
 function AboutPage() {
   return (
@@ -10,17 +12,17 @@ function AboutPage() {
         <section className="bg-[#F5F3EF] px-6 py-20 md:py-28">
           <div className="mx-auto max-w-6xl text-center">
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#A18B6B]">
-              Tentang KokoStore
+              Tentang MAHA
             </p>
 
             <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-bold leading-tight text-[#172B45] md:text-6xl">
-              Berpenampilan Rapi, Nyaman, dan Percaya Diri
+              Tampil Rapi, Kompak, dan Percaya Diri
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-gray-600 md:text-lg">
-              KokoStore hadir untuk menyediakan pilihan baju koko modern yang
-              memadukan kenyamanan, kesederhanaan, dan gaya dalam setiap
-              kesempatan.
+              MAHA hadir untuk menghadirkan pakaian berkualitas yang memadukan
+              kenyamanan bahan, desain modern, dan ketelitian produksi—mulai
+              dari kaos dan seragam custom hingga koleksi baju koko pilihan.
             </p>
           </div>
         </section>
@@ -28,15 +30,12 @@ function AboutPage() {
         {/* Cerita Kami */}
         <section className="px-6 py-20">
           <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
-            <div className="flex min-h-80 items-center justify-center rounded-2xl bg-[#F5F3EF] p-10">
-              <div className="text-center">
-                <p className="text-5xl font-bold tracking-wider text-[#172B45]">
-                  KOKO
-                </p>
-                <p className="mt-2 text-sm tracking-[0.4em] text-[#A18B6B]">
-                  STORE
-                </p>
-              </div>
+            <div className="flex min-h-80 items-center justify-center rounded-2xl bg-[#F5F3EF] p-6">
+              <img
+                src={logoMaha}
+                alt="Logo MAHA"
+                className="h-64 w-auto object-contain md:h-72"
+              />
             </div>
 
             <div>
@@ -50,14 +49,18 @@ function AboutPage() {
 
               <p className="mt-6 leading-8 text-gray-600">
                 Kami percaya bahwa pakaian yang baik bukan hanya tentang
-                penampilan, tetapi juga tentang kenyamanan dan rasa percaya
-                diri.
+                penampilan, tetapi juga tentang kenyamanan dan rasa percaya diri
+                saat memakainya.
               </p>
 
               <p className="mt-4 leading-8 text-gray-600">
-                Melalui KokoStore, kami ingin menghadirkan pilihan baju koko
-                yang cocok digunakan untuk beribadah, berkumpul bersama
-                keluarga, maupun aktivitas sehari-hari.
+                Melalui{" "}
+                <span className="font-semibold text-[#172B45]">MAHA</span>, kami
+                menghadirkan dua kebutuhan berpakaian dalam satu tempat: layanan
+                pembuatan kaos dan seragam custom dengan material serta sablon
+                dan bordir presisi, sekaligus koleksi baju koko modern yang
+                nyaman untuk beribadah, berkumpul bersama keluarga, maupun
+                aktivitas sehari-hari.
               </p>
             </div>
           </div>
@@ -81,8 +84,8 @@ function AboutPage() {
                 <h3 className="text-xl font-bold text-[#172B45]">Visi</h3>
 
                 <p className="mt-4 leading-8 text-gray-600">
-                  Menjadi pilihan terpercaya dalam menyediakan baju koko yang
-                  nyaman, berkualitas, dan sesuai dengan kebutuhan gaya masa
+                  Menjadi merek pakaian dan mitra produksi custom terpercaya
+                  yang mengutamakan kenyamanan, kualitas material, dan gaya masa
                   kini.
                 </p>
               </div>
@@ -92,10 +95,21 @@ function AboutPage() {
 
                 <ul className="mt-4 space-y-3 leading-7 text-gray-600">
                   <li>
-                    Menyediakan pilihan baju koko dengan desain yang menarik.
+                    Menyediakan layanan kaos, polo, dan seragam custom dengan
+                    bahan pilihan serta hasil sablon dan bordir yang presisi.
                   </li>
-                  <li>Mengutamakan kenyamanan dan kualitas produk.</li>
-                  <li>Memberikan pelayanan yang ramah dan responsif.</li>
+                  <li>
+                    Menghadirkan koleksi baju koko modern dengan desain rapi,
+                    sederhana, dan nyaman dipakai sehari-hari.
+                  </li>
+                  <li>
+                    Mengutamakan kualitas jahitan, kenyamanan bahan, dan
+                    ketelitian di setiap detail produksi.
+                  </li>
+                  <li>
+                    Memberikan pelayanan konsultasi hingga pemesanan yang ramah
+                    dan responsif.
+                  </li>
                 </ul>
               </div>
             </div>
@@ -110,36 +124,44 @@ function AboutPage() {
             </p>
 
             <h2 className="mt-4 text-3xl font-bold text-[#172B45]">
-              Sederhana dalam Gaya, Utama dalam Kenyamanan
+              Kualitas di Setiap Detail, Nyaman di Setiap Aktivitas
             </h2>
 
             <p className="mt-6 leading-8 text-gray-600">
-              Kami ingin setiap pelanggan mendapatkan pengalaman berbelanja yang
-              mudah serta menemukan pakaian yang sesuai dengan gaya dan
-              kebutuhannya.
+              Baik saat Anda memesan seragam untuk komunitas dan kantor maupun
+              memilih baju koko siap pakai, kami ingin setiap pelanggan
+              mendapatkan pengalaman berbelanja yang mudah serta pakaian yang
+              sesuai dengan kebutuhannya.
             </p>
           </div>
         </section>
 
         {/* CTA */}
-        <section className="bg-[#172B45] px-6 py-16 text-center">
-          <h2 className="text-3xl font-bold text-white">
-            Temukan Koleksi KokoStore
-          </h2>
+        <section className="bg-[#493D32] px-6 py-20 text-center">
+          <div className="mx-auto max-w-3xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#B49B72]">
+              Bersama MAHA
+            </p>
 
-          <p className="mx-auto mt-4 max-w-xl leading-7 text-gray-300">
-            Jelajahi koleksi baju koko pilihan kami dan temukan gaya yang sesuai
-            denganmu.
-          </p>
+            <h2 className="mt-4 text-3xl font-bold text-white md:text-4xl">
+              Temukan Koleksi & Layanan MAHA
+            </h2>
 
-          <a
-            href="/#produk"
-            className="mt-8 inline-flex rounded-lg bg-white px-7 py-3 font-semibold text-[#172B45] transition hover:bg-[#F5F3EF]"
-          >
-            Lihat Koleksi
-          </a>
+            <p className="mx-auto mt-4 max-w-xl leading-7 text-white/75">
+              Jelajahi pilihan material custom serta koleksi baju koko pilihan
+              kami untuk menemukan gaya yang paling sesuai denganmu.
+            </p>
+
+            <a
+              href="/#produk"
+              className="mt-8 inline-flex rounded-lg bg-[#A18B6B] px-7 py-3 font-semibold text-white transition hover:bg-[#B49B72]"
+            >
+              Lihat Koleksi
+            </a>
+          </div>
         </section>
       </main>
+      <Footer />
     </>
   );
 }

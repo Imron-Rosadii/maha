@@ -2,12 +2,17 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Menu, X } from "lucide-react";
 import logoMaha from "../../assets/logo-maha.png";
+import { storeConfig } from "../../config/store.config";
 
 const NAV_ITEMS = [
   { label: "Beranda", to: "/" },
   { label: "Koleksi", to: "/#koleksi" },
   { label: "Tentang Kami", to: "/about" },
 ] as const;
+
+const whatsappConsultationUrl = `https://wa.me/${storeConfig.whatsappNumber}?text=${encodeURIComponent(
+  `Halo ${storeConfig.name}, saya ingin bertanya mengenai layanan dan produk MAHA.`,
+)}`;
 
 function Navbar() {
   const location = useLocation();
@@ -74,8 +79,10 @@ function Navbar() {
         </div>
 
         {/* Desktop CTA */}
-        <Link
-          to="/#koleksi"
+        <a
+          href={whatsappConsultationUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           className="group hidden items-center gap-3 rounded-lg bg-[#172B45] px-6 py-3 text-xs font-semibold tracking-wider text-white transition-all duration-300 hover:bg-[#A18B6B] md:inline-flex"
         >
           <span>Konsultasi</span>
@@ -84,7 +91,7 @@ function Navbar() {
             size={16}
             className="transition-transform duration-300 group-hover:translate-x-1"
           />
-        </Link>
+        </a>
 
         {/* Mobile Menu Button */}
         <button
@@ -117,14 +124,16 @@ function Navbar() {
               </Link>
             ))}
 
-            <Link
-              to="/#koleksi"
+            <a
+              href={whatsappConsultationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={closeMenu}
               className="mt-2 flex w-full items-center justify-center gap-3 rounded-lg bg-[#172B45] px-5 py-3.5 text-xs font-semibold tracking-wider text-white transition-all duration-300 hover:bg-[#A18B6B]"
             >
               <span>Konsultasi</span>
               <ArrowRight size={16} />
-            </Link>
+            </a>
           </div>
         </div>
       )}
