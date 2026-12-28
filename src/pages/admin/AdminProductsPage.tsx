@@ -157,6 +157,10 @@ function AdminProductsPage() {
                             <img
                               src={product.imageUrls[0]}
                               alt={product.name}
+                              width={400}
+                              height={400}
+                              loading="lazy"
+                              decoding="async"
                               className="h-full w-full object-cover"
                             />
                           ) : (

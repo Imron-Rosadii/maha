@@ -1,19 +1,32 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
-
-import HomePage from "./pages/public/HomePage";
-import ProductDetailPage from "./pages/public/ProductDetailPage";
-import AboutPage from "./pages/public/AboutPage";
 
 import FloatingWhatsApp from "./components/organisms/FloatingWhatsApp";
 
-import AdminLayout from "./components/templates/AdminLayout";
-import ProtectedRoute from "./components/templates/ProtectedRoute";
+// Lazy-loaded public pages
+const HomePage = lazy(() => import("./pages/public/HomePage"));
+const ProductDetailPage = lazy(
+  () => import("./pages/public/ProductDetailPage"),
+);
+const AboutPage = lazy(() => import("./pages/public/AboutPage"));
 
-import AdminDashboardPage from "./pages/admin/AdminDashboardPage";
-import AdminProductsPage from "./pages/admin/AdminProductsPage";
-import AdminLoginPage from "./pages/admin/AdminLoginPage";
-import AddProductPage from "./pages/admin/AddProductPage";
-import EditProductPage from "./pages/admin/EditProductPage";
+// Lazy-loaded admin components
+const AdminAuthLayout = lazy(
+  () => import("./components/templates/AdminAuthLayout"),
+);
+const AdminLayout = lazy(() => import("./components/templates/AdminLayout"));
+const ProtectedRoute = lazy(
+  () => import("./components/templates/ProtectedRoute"),
+);
+
+// Lazy-loaded admin pages
+const AdminDashboardPage = lazy(
+  () => import("./pages/admin/AdminDashboardPage"),
+);
+const AdminProductsPage = lazy(() => import("./pages/admin/AdminProductsPage"));
+const AdminLoginPage = lazy(() => import("./pages/admin/AdminLoginPage"));
+const AddProductPage = lazy(() => import("./pages/admin/AddProductPage"));
+const EditProductPage = lazy(() => import("./pages/admin/EditProductPage"));
 
 function PublicLayout() {
   return (
@@ -26,30 +39,39 @@ function PublicLayout() {
 
 function App() {
   return (
-    <Routes>
-      {/* Public Routes */}
-      <Route element={<PublicLayout />}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/products/:slug" element={<ProductDetailPage />} />
-      </Route>
-
-      {/* Admin Login */}
-      <Route path="/admin/login" element={<AdminLoginPage />} />
-
-      {/* Protected Admin Routes */}
-      <Route element={<ProtectedRoute />}>
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminDashboardPage />} />
-          <Route path="products" element={<AdminProductsPage />} />
-          <Route path="products/new" element={<AddProductPage />} />
-          <Route path="products/:id/edit" element={<EditProductPage />} />
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-[#F8F7F4]">
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#EAE7E1] border-t-[#A18B6B]" />
+        </div>
+      }
+    >
+      <Routes>
+        {/* Public Routes */}
+        <Route element={<PublicLayout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/products/:slug" element={<ProductDetailPage />} />
         </Route>
-      </Route>
 
-      {/* Fallback */}
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+        {/* Admin Routes - Auth Provider */}
+        <Route element={<AdminAuthLayout />}>
+          <Route path="/admin/login" element={<AdminLoginPage />} />
+
+          <Route element={<ProtectedRoute />}>
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<AdminDashboardPage />} />
+              <Route path="products" element={<AdminProductsPage />} />
+              <Route path="products/new" element={<AddProductPage />} />
+              <Route path="products/:id/edit" element={<EditProductPage />} />
+            </Route>
+          </Route>
+        </Route>
+
+        {/* Fallback */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Suspense>
   );
 }
 

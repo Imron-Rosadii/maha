@@ -159,6 +159,11 @@ function ProductDetailPage() {
                       product.imageUrls[0]
                     }
                     alt={`${product.name} - Foto ${selectedImageIndex + 1}`}
+                    width={800}
+                    height={1000}
+                    fetchPriority="high"
+                    loading="eager"
+                    decoding="async"
                     className="h-full w-full object-cover transition-opacity duration-300"
                   />
                 ) : (
@@ -189,6 +194,10 @@ function ProductDetailPage() {
                       <img
                         src={imageUrl}
                         alt={`${product.name} - Thumbnail ${index + 1}`}
+                        width={400}
+                        height={400}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover"
                       />
                     </button>

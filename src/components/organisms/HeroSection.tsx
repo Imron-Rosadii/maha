@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import heroImage from "../../assets/Custom-Seragam.png";
+import heroImage from "../../assets/Custom-Seragam-960.webp";
 
 function HeroSection() {
   return (
@@ -34,6 +34,11 @@ function HeroSection() {
           <img
             src={heroImage}
             alt="Kaos Sablon Satuan & Grosir - Bikin Seragam Komunitas & Kantor"
+            width={960}
+            height={540}
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
             className="h-auto w-full rounded-2xl object-cover shadow-lg"
           />
         </div>

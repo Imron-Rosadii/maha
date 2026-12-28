@@ -6,7 +6,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 
-import logoMaha from "../../assets/logo-maha.png";
+import logoMaha from "../../assets/logo-maha-256.webp";
 import { storeConfig } from "../../config/store.config";
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -35,6 +35,10 @@ function Footer() {
               <img
                 src={logoMaha}
                 alt="Logo MAHA"
+                width={256}
+                height={256}
+                loading="lazy"
+                decoding="async"
                 className="h-16 w-16 object-contain"
               />
 

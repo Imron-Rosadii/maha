@@ -265,6 +265,10 @@ function ProductForm({
                 <img
                   src={url}
                   alt={`Gambar produk ${index + 1}`}
+                  width={400}
+                  height={400}
+                  loading="lazy"
+                  decoding="async"
                   className="h-36 w-full rounded-lg border border-gray-200 object-cover"
                 />
 
@@ -288,6 +292,10 @@ function ProductForm({
                 <img
                   src={preview}
                   alt={`Preview gambar baru ${index + 1}`}
+                  width={400}
+                  height={400}
+                  loading="lazy"
+                  decoding="async"
                   className="h-36 w-full rounded-lg border border-gray-200 object-cover"
                 />
 

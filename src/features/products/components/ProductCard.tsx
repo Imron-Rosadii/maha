@@ -32,6 +32,10 @@ function ProductCard({ product }: ProductCardProps) {
             <img
               src={product.imageUrls[0]}
               alt={product.name}
+              width={800}
+              height={1000}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
             />
           ) : (

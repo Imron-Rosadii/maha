@@ -1,42 +1,65 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import ProductGrid from "../../features/products/components/ProductGrid";
-import { getProducts } from "../../features/products/services/productService";
 import type { Product } from "../../features/products/types/product.types";
 
 function ProductSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
   const [products, setProducts] = useState<Product[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    const section = sectionRef.current;
+
+    if (!section) return;
+
     let isMounted = true;
 
-    getProducts()
-      .then((data) => {
-        if (!isMounted) return;
+    const observer = new IntersectionObserver(
+      async ([entry]) => {
+        if (!entry.isIntersecting) return;
 
-        const activeProducts = data.filter((product) => product.isActive);
+        observer.disconnect();
+        setIsLoading(true);
 
-        setProducts(activeProducts);
-        setIsLoading(false);
-      })
-      .catch((err: unknown) => {
-        if (!isMounted) return;
+        try {
+          const { getProducts } =
+            await import("../../features/products/services/productService");
 
-        setError(
-          err instanceof Error ? err.message : "Gagal mengambil data produk.",
-        );
-        setIsLoading(false);
-      });
+          const data = await getProducts();
+
+          if (!isMounted) return;
+
+          setProducts(data.filter((product) => product.isActive));
+        } catch (err: unknown) {
+          if (!isMounted) return;
+
+          setError(
+            err instanceof Error ? err.message : "Gagal mengambil data produk.",
+          );
+        } finally {
+          if (isMounted) {
+            setIsLoading(false);
+          }
+        }
+      },
+      {
+        rootMargin: "300px",
+      },
+    );
+
+    observer.observe(section);
 
     return () => {
       isMounted = false;
+      observer.disconnect();
     };
   }, []);
 
   return (
-    <section id="koleksi" className="bg-white px-6 py-20">
+    <section ref={sectionRef} id="koleksi" className="bg-white px-6 py-20">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>

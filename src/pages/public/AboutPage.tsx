@@ -1,5 +1,5 @@
 import Navbar from "../../components/organisms/Navbar";
-import logoMaha from "../../assets/logo-maha.png";
+import logoMaha from "../../assets/logo-maha-256.webp";
 import Footer from "../../components/organisms/Footer";
 
 function AboutPage() {
@@ -34,6 +34,10 @@ function AboutPage() {
               <img
                 src={logoMaha}
                 alt="Logo MAHA"
+                width={256}
+                height={256}
+                loading="lazy"
+                decoding="async"
                 className="h-64 w-auto object-contain md:h-72"
               />
             </div>

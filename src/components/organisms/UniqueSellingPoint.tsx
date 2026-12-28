@@ -9,12 +9,12 @@ import {
   Scissors,
 } from "lucide-react";
 
-import cottonCombedImage from "../../assets/cotton-combed.jpg";
-import cottonCardedImage from "../../assets/cotton-carded.jpg";
-import dryFitImage from "../../assets/dry-fit.jpg";
+import cottonCombedImage from "../../assets/cotton-combed.webp";
+import cottonCardedImage from "../../assets/cotton-carded.webp";
+import dryFitImage from "../../assets/dry-fit.webp";
 import lacosteImage from "../../assets/lacoste.jpg";
-import dtfImage from "../../assets/Dtf.jpg";
-import embroideryImage from "../../assets/Bordir-komputer.jpg";
+import dtfImage from "../../assets/Dtf-640.webp";
+import embroideryImage from "../../assets/Bordir-komputer-640.webp";
 
 const materials = [
   {
@@ -131,9 +131,16 @@ function UniqueSellingPoint() {
               return (
                 <article
                   key={material.name}
-                  className="group relative min-h-[420px] overflow-hidden rounded-2xl border border-[#EAE7E1] bg-cover bg-center transition duration-500 hover:-translate-y-1 hover:shadow-xl"
-                  style={{ backgroundImage: `url(${material.image})` }}
+                  className="group relative min-h-[420px] overflow-hidden rounded-2xl border border-[#EAE7E1] transition duration-500 hover:-translate-y-1 hover:shadow-xl"
                 >
+                  <img
+                    src={material.image}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
                   {/* Background Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#172B45] via-[#172B45]/75 to-[#172B45]/20 transition duration-500 group-hover:via-[#172B45]/85" />
 
@@ -214,9 +221,16 @@ function UniqueSellingPoint() {
               return (
                 <article
                   key={method.name}
-                  className="group relative min-h-[460px] overflow-hidden rounded-2xl bg-cover bg-center transition duration-500 hover:shadow-xl"
-                  style={{ backgroundImage: `url(${method.image})` }}
+                  className="group relative min-h-[460px] overflow-hidden rounded-2xl border border-[#EAE7E1] bg-cover bg-center transition duration-500 hover:-translate-y-1 hover:shadow-xl"
                 >
+                  <img
+                    src={method.image}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
                   {/* Background Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#172B45] via-[#172B45]/80 to-[#172B45]/30 transition duration-500 group-hover:via-[#172B45]/90" />
 

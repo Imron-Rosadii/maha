@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Menu, X } from "lucide-react";
-import logoMaha from "../../assets/logo-maha.png";
+import logoMaha from "../../assets/logo-maha-256.webp";
 import { storeConfig } from "../../config/store.config";
 
 const NAV_ITEMS = [
@@ -51,6 +51,11 @@ function Navbar() {
           <img
             src={logoMaha}
             alt="Logo MAHA"
+            width={256}
+            height={256}
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
             className="h-20 w-20 object-contain"
           />
 
