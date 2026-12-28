@@ -1,8 +1,10 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 
 import HomePage from "./pages/public/HomePage";
 import ProductDetailPage from "./pages/public/ProductDetailPage";
 import AboutPage from "./pages/public/AboutPage";
+
+import FloatingWhatsApp from "./components/organisms/FloatingWhatsApp";
 
 import AdminLayout from "./components/templates/AdminLayout";
 import ProtectedRoute from "./components/templates/ProtectedRoute";
@@ -13,13 +15,24 @@ import AdminLoginPage from "./pages/admin/AdminLoginPage";
 import AddProductPage from "./pages/admin/AddProductPage";
 import EditProductPage from "./pages/admin/EditProductPage";
 
+function PublicLayout() {
+  return (
+    <>
+      <Outlet />
+      <FloatingWhatsApp />
+    </>
+  );
+}
+
 function App() {
   return (
     <Routes>
       {/* Public Routes */}
-      <Route path="/" element={<HomePage />} />
-      <Route path="/about" element={<AboutPage />} />
-      <Route path="/products/:slug" element={<ProductDetailPage />} />
+      <Route element={<PublicLayout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/products/:slug" element={<ProductDetailPage />} />
+      </Route>
 
       {/* Admin Login */}
       <Route path="/admin/login" element={<AdminLoginPage />} />

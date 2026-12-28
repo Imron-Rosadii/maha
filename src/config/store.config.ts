@@ -16,6 +16,6 @@ export const storeConfig = {
   googleMapsUrl: "",
 
   socialMedia: {
-    instagram: "",
+    instagram: "/mahaproduction.idn/",
   },
 };
