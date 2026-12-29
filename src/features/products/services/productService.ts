@@ -1,5 +1,6 @@
 import { supabase } from "../../../lib/supabase";
 import type { Product, ProductInput } from "../types/product.types";
+import { deleteProductImage } from "./productImageService";
 
 export async function getProducts(): Promise<Product[]> {
   const { data, error } = await supabase
@@ -21,6 +22,7 @@ export async function getProducts(): Promise<Product[]> {
     imageUrls: product.image_urls,
     sizes: product.sizes,
     colors: product.colors,
+    categoryId: product.category_id,
     stock: product.stock,
     isActive: product.is_active,
     createdAt: product.created_at,
@@ -53,6 +55,7 @@ export async function getProductById(id: string): Promise<Product | null> {
     imageUrls: data.image_urls,
     sizes: data.sizes,
     colors: data.colors,
+    categoryId: data.category_id,
     stock: data.stock,
     isActive: data.is_active,
     createdAt: data.created_at,
@@ -86,6 +89,7 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
     imageUrls: data.image_urls,
     sizes: data.sizes,
     colors: data.colors,
+    categoryId: data.category_id,
     stock: data.stock,
     isActive: data.is_active,
     createdAt: data.created_at,
@@ -105,6 +109,7 @@ export async function createProduct(product: ProductInput): Promise<Product> {
       image_urls: product.imageUrls,
       sizes: product.sizes,
       colors: product.colors,
+      category_id: product.categoryId,
       stock: product.stock,
       is_active: product.isActive,
     })
@@ -125,6 +130,7 @@ export async function createProduct(product: ProductInput): Promise<Product> {
     imageUrls: data.image_urls,
     sizes: data.sizes,
     colors: data.colors,
+    categoryId: data.category_id,
     stock: data.stock,
     isActive: data.is_active,
     createdAt: data.created_at,
@@ -147,6 +153,7 @@ export async function updateProduct(
       image_urls: product.imageUrls,
       sizes: product.sizes,
       colors: product.colors,
+      category_id: product.categoryId,
       stock: product.stock,
       is_active: product.isActive,
       updated_at: new Date().toISOString(),
@@ -169,9 +176,52 @@ export async function updateProduct(
     imageUrls: data.image_urls,
     sizes: data.sizes,
     colors: data.colors,
+    categoryId: data.category_id,
     stock: data.stock,
     isActive: data.is_active,
     createdAt: data.created_at,
     updatedAt: data.updated_at,
   };
+}
+
+export async function deleteProduct(id: string): Promise<{ warning?: string }> {
+  // Ambil URL gambar produk sebelum record dihapus.
+  const { data: product, error: fetchError } = await supabase
+    .from("products")
+    .select("image_urls")
+    .eq("id", id)
+    .single();
+
+  if (fetchError) {
+    throw new Error(`Gagal mengambil data produk: ${fetchError.message}`);
+  }
+
+  // Hapus record produk dari database.
+  const { error: deleteError } = await supabase
+    .from("products")
+    .delete()
+    .eq("id", id);
+
+  if (deleteError) {
+    throw new Error(`Gagal menghapus produk: ${deleteError.message}`);
+  }
+
+  // Hapus gambar dari Supabase Storage.
+  const imageUrls = [...new Set(product.image_urls ?? [])];
+
+  const results = await Promise.allSettled(
+    imageUrls.map((imageUrl) => deleteProductImage(imageUrl)),
+  );
+
+  const failedDeletions = results.filter(
+    (result) => result.status === "rejected",
+  );
+
+  if (failedDeletions.length > 0) {
+    return {
+      warning: `Produk berhasil dihapus, tetapi ${failedDeletions.length} gambar gagal dibersihkan dari Storage.`,
+    };
+  }
+
+  return {};
 }

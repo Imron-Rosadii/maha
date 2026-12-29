@@ -6,7 +6,7 @@ import { storeConfig } from "../../config/store.config";
 
 const NAV_ITEMS = [
   { label: "Beranda", to: "/" },
-  { label: "Koleksi", to: "/#koleksi" },
+  { label: "Koleksi", to: "/koleksi" },
   { label: "Tentang Kami", to: "/about" },
 ] as const;
 
@@ -19,14 +19,6 @@ function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const checkIsActive = (to: string): boolean => {
-    if (to === "/") {
-      return location.pathname === "/" && location.hash !== "#koleksi";
-    }
-
-    if (to === "/#koleksi") {
-      return location.pathname === "/" && location.hash === "#koleksi";
-    }
-
     return location.pathname === to;
   };
 

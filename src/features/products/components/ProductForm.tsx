@@ -6,6 +6,8 @@ import {
   productSchema,
   type ProductFormValues,
 } from "../schemas/productSchema";
+import { getCategories } from "../../categories/services/categoryService";
+import type { Category } from "../../categories/types/category.types";
 
 interface ProductFormProps {
   onSubmit: (
@@ -23,6 +25,7 @@ const defaultValues: ProductFormValues = {
   name: "",
   slug: "",
   description: "",
+  categoryId: "",
   price: 0,
   discountPrice: null,
   sizes: [],
@@ -60,8 +63,46 @@ function ProductForm({
     initialImages ?? [],
   );
   const [imageError, setImageError] = useState("");
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [isLoadingCategories, setIsLoadingCategories] = useState(true);
+  const [categoryError, setCategoryError] = useState("");
 
   const imagePreviewsRef = useRef<string[]>([]);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchCategories = async () => {
+      try {
+        setIsLoadingCategories(true);
+        setCategoryError("");
+
+        const result = await getCategories();
+
+        if (isMounted) {
+          setCategories(result.filter((category) => category.isActive));
+        }
+      } catch (error) {
+        if (isMounted) {
+          setCategoryError(
+            error instanceof Error
+              ? error.message
+              : "Gagal mengambil daftar kategori.",
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoadingCategories(false);
+        }
+      }
+    };
+
+    void fetchCategories();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   useEffect(() => {
     imagePreviewsRef.current = imagePreviews;
@@ -383,6 +424,53 @@ function ProductForm({
                 {errors.description.message}
               </p>
             )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="categoryId"
+              className="mb-2 block text-sm font-medium text-[#172B45]"
+            >
+              Kategori Produk *
+            </label>
+            <select
+              id="categoryId"
+              {...register("categoryId")}
+              disabled={
+                isLoadingCategories ||
+                categories.length === 0 ||
+                isSubmitting
+              }
+              className="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#A18B6B] disabled:cursor-not-allowed disabled:bg-gray-100"
+            >
+              <option value="">
+                {isLoadingCategories
+                  ? "Memuat kategori..."
+                  : categories.length === 0
+                    ? "Belum ada kategori aktif"
+                    : "Pilih kategori produk"}
+              </option>
+              {categories.map((category) => (
+                <option key={category.id} value={category.id}>
+                  {category.name}
+                </option>
+              ))}
+            </select>
+            {errors.categoryId && (
+              <p className="mt-1 text-xs text-red-500">
+                {errors.categoryId.message}
+              </p>
+            )}
+            {categoryError && (
+              <p className="mt-1 text-xs text-red-500">{categoryError}</p>
+            )}
+            {!isLoadingCategories &&
+              !categoryError &&
+              categories.length === 0 && (
+                <p className="mt-1 text-xs text-gray-500">
+                  Tambahkan kategori aktif terlebih dahulu sebelum membuat produk.
+                </p>
+              )}
           </div>
         </div>
       </div>

@@ -208,7 +208,7 @@ function ProductDetailPage() {
 
             <div className="py-4">
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#B49B72]">
-                KokoStore Collection
+                MAHA Collection
               </p>
 
               <h1 className="mt-4 text-3xl font-bold text-[#172B45] md:text-4xl">

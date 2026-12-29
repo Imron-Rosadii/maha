@@ -155,6 +155,7 @@ function EditProductPage() {
     name: product.name,
     slug: product.slug,
     description: product.description,
+    categoryId: product.categoryId ?? "",
     price: product.price,
     discountPrice: product.discountPrice,
     sizes: product.sizes,

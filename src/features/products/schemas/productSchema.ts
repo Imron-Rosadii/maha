@@ -20,6 +20,10 @@ export const productSchema = z
 
     description: z.string().max(2000, "Deskripsi maksimal 2000 karakter."),
 
+    categoryId: z
+      .string()
+      .min(1, "Kategori produk wajib dipilih."),
+
     price: z
       .number({ error: "Harga wajib diisi." })
       .min(0, "Harga tidak boleh negatif."),

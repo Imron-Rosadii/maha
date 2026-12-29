@@ -73,7 +73,7 @@ function Footer() {
               </li>
               <li>
                 <a
-                  href="/#koleksi"
+                  href="/koleksi"
                   className="transition-colors hover:text-[#A18B6B]"
                 >
                   Koleksi

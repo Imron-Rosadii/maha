@@ -8,6 +8,7 @@ export interface Product {
   imageUrls: string[];
   sizes: string[];
   colors: string[];
+  categoryId: string | null;
   stock: number;
   isActive: boolean;
   createdAt: string;

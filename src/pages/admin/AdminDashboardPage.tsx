@@ -77,7 +77,7 @@ function AdminDashboardPage() {
         <h1 className="mt-2 text-3xl font-bold text-[#172B45]">Dashboard</h1>
 
         <p className="mt-2 text-gray-500">
-          Selamat datang di panel administrator KokoStore.
+          Selamat datang di panel administrator MAHA.
         </p>
       </div>
 

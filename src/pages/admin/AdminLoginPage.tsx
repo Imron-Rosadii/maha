@@ -41,20 +41,20 @@ function AdminLoginPage() {
             </div>
 
             <h1 className="text-2xl font-bold tracking-tight text-[#172B45]">
-              KokoStore
+              MAHA
             </h1>
 
             <p className="mt-2 text-sm text-[#A18B6B]">Administrator Panel</p>
 
             <p className="mt-5 text-sm leading-relaxed text-[#6B7280]">
-              Masuk untuk mengelola produk dan pengaturan toko KokoStore.
+              Masuk untuk mengelola produk dan pengaturan toko MAHA.
             </p>
           </div>
 
           <LoginForm />
 
           <div className="mt-8 border-t border-[#F0EDE7] pt-5 text-center">
-            <p className="text-xs text-[#9CA3AF]">KokoStore Admin Panel</p>
+            <p className="text-xs text-[#9CA3AF]">MAHA Admin Panel</p>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import {
   LayoutDashboard,
   Package,
+  Tags,
   Settings,
   Store,
   LogOut,
@@ -22,6 +23,11 @@ const menuItems = [
     label: "Produk",
     path: "/admin/products",
     icon: Package,
+  },
+  {
+    label: "Kategori",
+    path: "/admin/categories",
+    icon: Tags,
   },
   {
     label: "Pengaturan Toko",
@@ -73,7 +79,7 @@ function AdminLayout() {
             className="flex items-center gap-3 text-xl font-bold text-[#172B45]"
           >
             <Store size={25} />
-            KokoStore
+            MAHA
           </Link>
 
           <button
@@ -152,7 +158,7 @@ function AdminLayout() {
               <p className="font-semibold text-[#172B45]">
                 Panel Administrator
               </p>
-              <p className="text-xs text-gray-500">Kelola toko KokoStore</p>
+              <p className="text-xs text-gray-500">Kelola toko MAHA</p>
             </div>
           </div>
 

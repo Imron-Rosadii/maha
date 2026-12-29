@@ -10,7 +10,10 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import { getProducts } from "../../features/products/services/productService";
+import {
+  deleteProduct,
+  getProducts,
+} from "../../features/products/services/productService";
 import type { Product } from "../../features/products/types/product.types";
 
 function formatCurrency(value: number) {
@@ -26,6 +29,9 @@ function AdminProductsPage() {
   const [search, setSearch] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isDeletingId, setIsDeletingId] = useState<string | null>(null);
+  const [productToDelete, setProductToDelete] = useState<Product | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -51,6 +57,36 @@ function AdminProductsPage() {
     };
   }, []);
 
+  async function handleDelete() {
+    if (!productToDelete) return;
+
+    const product = productToDelete;
+
+    setIsDeletingId(product.id);
+    setError(null);
+    setSuccessMessage(null);
+
+    try {
+      const result = await deleteProduct(product.id);
+
+      setProducts((currentProducts) =>
+        currentProducts.filter((item) => item.id !== product.id),
+      );
+
+      setSuccessMessage(
+        result.warning ??
+          `Produk "${product.name}" berhasil dihapus.`,
+      );
+    } catch (err: unknown) {
+      setError(
+        err instanceof Error ? err.message : "Gagal menghapus produk.",
+      );
+    } finally {
+      setIsDeletingId(null);
+      setProductToDelete(null);
+    }
+  }
+
   const filteredProducts = useMemo(() => {
     const keyword = search.trim().toLowerCase();
 
@@ -73,7 +109,7 @@ function AdminProductsPage() {
             Manajemen Produk
           </h1>
 
-          <p className="mt-2 text-gray-500">Kelola seluruh produk KokoStore.</p>
+          <p className="mt-2 text-gray-500">Kelola seluruh produk MAHA.</p>
         </div>
 
         <Link
@@ -111,6 +147,12 @@ function AdminProductsPage() {
           </div>
         </div>
 
+        {successMessage && (
+          <div className="m-5 rounded-lg border border-green-200 bg-green-50 p-4">
+            <p className="font-medium text-green-700">{successMessage}</p>
+          </div>
+        )}
+
         {error && (
           <div className="m-5 rounded-lg border border-red-200 bg-red-50 p-4">
             <p className="font-medium text-red-700">Gagal memuat produk</p>
@@ -131,7 +173,7 @@ function AdminProductsPage() {
             <p className="mt-1 text-sm text-gray-500">
               {search
                 ? "Coba gunakan kata kunci pencarian lain."
-                : "Tambahkan produk pertama KokoStore."}
+                : "Tambahkan produk pertama MAHA."}
             </p>
           </div>
         ) : !error ? (
@@ -238,11 +280,16 @@ function AdminProductsPage() {
 
                         <button
                           type="button"
-                          disabled
-                          title="Fitur hapus akan dibuat berikutnya"
-                          className="cursor-not-allowed rounded-lg border border-gray-200 p-2 text-gray-400 opacity-50"
+                          onClick={() => setProductToDelete(product)}
+                          disabled={isDeletingId !== null}
+                          title="Hapus produk"
+                          className="rounded-lg border border-red-200 p-2 text-red-500 transition hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-50"
                         >
-                          <Trash2 size={17} />
+                          {isDeletingId === product.id ? (
+                            <RefreshCw size={17} className="animate-spin" />
+                          ) : (
+                            <Trash2 size={17} />
+                          )}
                         </button>
                       </div>
                     </td>
@@ -253,6 +300,81 @@ function AdminProductsPage() {
           </div>
         ) : null}
       </section>
+
+      {productToDelete && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#172B45]/50 p-4 backdrop-blur-sm"
+          onClick={() => {
+            if (isDeletingId === null) {
+              setProductToDelete(null);
+            }
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-product-title"
+            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-red-50">
+              <Trash2 size={25} className="text-red-600" />
+            </div>
+
+            <div className="text-center">
+              <h2
+                id="delete-product-title"
+                className="text-xl font-semibold text-[#172B45]"
+              >
+                Hapus Produk?
+              </h2>
+
+              <p className="mt-3 text-sm leading-6 text-gray-500">
+                Apakah kamu yakin ingin menghapus produk{" "}
+                <span className="font-semibold text-[#172B45]">
+                  {productToDelete.name}
+                </span>
+                ?
+              </p>
+
+              <p className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-left text-xs leading-5 text-red-700">
+                Produk dan seluruh gambar terkait akan dihapus secara permanen.
+                Tindakan ini tidak dapat dibatalkan.
+              </p>
+            </div>
+
+            <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row">
+              <button
+                type="button"
+                onClick={() => setProductToDelete(null)}
+                disabled={isDeletingId !== null}
+                className="flex-1 rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-600 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Batal
+              </button>
+
+              <button
+                type="button"
+                onClick={handleDelete}
+                disabled={isDeletingId !== null}
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-70"
+              >
+                {isDeletingId !== null ? (
+                  <>
+                    <RefreshCw size={16} className="animate-spin" />
+                    Menghapus...
+                  </>
+                ) : (
+                  <>
+                    <Trash2 size={16} />
+                    Hapus Produk
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

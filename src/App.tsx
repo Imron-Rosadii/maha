@@ -5,6 +5,9 @@ import FloatingWhatsApp from "./components/organisms/FloatingWhatsApp";
 
 // Lazy-loaded public pages
 const HomePage = lazy(() => import("./pages/public/HomePage"));
+const CollectionsPage = lazy(
+  () => import("./pages/public/CollectionsPage"),
+);
 const ProductDetailPage = lazy(
   () => import("./pages/public/ProductDetailPage"),
 );
@@ -24,6 +27,15 @@ const AdminDashboardPage = lazy(
   () => import("./pages/admin/AdminDashboardPage"),
 );
 const AdminProductsPage = lazy(() => import("./pages/admin/AdminProductsPage"));
+const AdminCategoriesPage = lazy(
+  () => import("./pages/admin/AdminCategoriesPage"),
+);
+const AddCategoryPage = lazy(
+  () => import("./pages/admin/AddCategoryPage"),
+);
+const EditCategoryPage = lazy(
+  () => import("./pages/admin/EditCategoryPage"),
+);
 const AdminLoginPage = lazy(() => import("./pages/admin/AdminLoginPage"));
 const AddProductPage = lazy(() => import("./pages/admin/AddProductPage"));
 const EditProductPage = lazy(() => import("./pages/admin/EditProductPage"));
@@ -50,6 +62,7 @@ function App() {
         {/* Public Routes */}
         <Route element={<PublicLayout />}>
           <Route path="/" element={<HomePage />} />
+          <Route path="/koleksi" element={<CollectionsPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/products/:slug" element={<ProductDetailPage />} />
         </Route>
@@ -62,6 +75,9 @@ function App() {
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminDashboardPage />} />
               <Route path="products" element={<AdminProductsPage />} />
+              <Route path="categories" element={<AdminCategoriesPage />} />
+              <Route path="categories/new" element={<AddCategoryPage />} />
+              <Route path="categories/:id/edit" element={<EditCategoryPage />} />
               <Route path="products/new" element={<AddProductPage />} />
               <Route path="products/:id/edit" element={<EditProductPage />} />
             </Route>

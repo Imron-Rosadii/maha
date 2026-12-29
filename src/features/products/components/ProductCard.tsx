@@ -7,6 +7,8 @@ interface ProductCardProps {
   product: Product;
 }
 
+{
+  /*
 function formatRupiah(amount: number): string {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -14,10 +16,15 @@ function formatRupiah(amount: number): string {
     maximumFractionDigits: 0,
   }).format(amount);
 }
+  */
+}
 
 function ProductCard({ product }: ProductCardProps) {
+  {
+    /*
   const displayPrice = product.discountPrice ?? product.price;
-
+  */
+  }
   const hasDiscount =
     product.discountPrice !== null && product.discountPrice < product.price;
 
@@ -61,22 +68,27 @@ function ProductCard({ product }: ProductCardProps) {
           <h3 className="font-semibold text-[#172B45]">{product.name}</h3>
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="text-lg font-bold text-[#172B45]">
-              {formatRupiah(displayPrice)}
-            </span>
+            {/*
+<div className="mt-3 flex flex-wrap items-center gap-2">
+  <span className="text-lg font-bold text-[#172B45]">
+    {formatRupiah(displayPrice)}
+  </span>
 
-            {hasDiscount && (
-              <span className="text-sm text-gray-400 line-through">
-                {formatRupiah(product.price)}
-              </span>
-            )}
+  {hasDiscount && (
+    <span className="text-sm text-gray-400 line-through">
+      {formatRupiah(product.price)}
+    </span>
+  )}
+</div>
+*/}
           </div>
-
+          {/*
           <p className="mt-2 text-sm text-gray-500">
             {product.stock > 0
               ? `Stok tersedia: ${product.stock}`
               : "Produk sedang tidak tersedia"}
           </p>
+          */}
         </div>
       </article>
     </Link>

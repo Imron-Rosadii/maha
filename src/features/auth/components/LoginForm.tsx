@@ -63,7 +63,7 @@ function LoginForm() {
             id="email"
             type="email"
             autoComplete="username"
-            placeholder="admin@kokostore.com"
+            placeholder="admin@maha.web.id"
             {...register("email")}
             className="w-full rounded-lg border border-[#E5E0D8] bg-white py-3 pr-4 pl-11 text-sm outline-none transition focus:border-[#A18B6B]"
           />
